@@ -1,10 +1,23 @@
 import React from 'react'
+import Navbar from './components/Navbar'
+import Sidebar from './components/Sidebar'
+import Login from './Pages/Login'
+
 
 function App() {
   return (
-    <div> <h1 class="text-3xl font-bold underline">
-    Hello world!
-  </h1></div>
+    <div> 
+
+{/* <div>
+<Navbar/>
+
+<Sidebar/>
+</div> */}
+
+{/* <Login/> */}
+
+
+    </div>
   )
 }
 
