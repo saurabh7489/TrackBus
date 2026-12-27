@@ -11,8 +11,9 @@ function Home() {
             </div>
 
 
-            <div className="m-4 flex justify-center items-center border-1 rounded-2xl shadow-2xl shadow-zinc-700/60 border-zinc-700 p-10">
-            <form className="flex justify-center items-center  gap-8 items-center" action="">
+            <div className="m-4 flex  justify-center items-center border-1 rounded-2xl shadow-2xl shadow-zinc-700/60 border-zinc-700 p-10">
+
+            <form className="flex flex-col md:flex-row justify-center items-center  gap-8 items-center" action="">
 
                 <div className="flex flex-col">
 <label className="font-bold ml-2"  htmlFor=""> From </label>
@@ -21,7 +22,7 @@ function Home() {
             </div>
 
 
-            <div className='text-4xl mt-7'>
+            <div className='text-2xl md:text-4xl md:mt-7'>
             <LuArrowDownUp />
             </div>
 
