@@ -32,7 +32,7 @@ function Home() {
                 <input className="bg-zinc-800/80 text-white rounded-2xl px-20 py-6 mt-1 " placeholder="global college"  type="text" name="" id="" />
             </div>
 
-            <button className="bg-gradient-to-br from-red-600 via-red-950 to-black text-white font-bold rounded-2xl px-15 py-6 mt-8">Search</button>
+            <button className="bg-gradient-to-br from-red-800 via-red-950 to-black text-white font-bold rounded-2xl px-15 py-6 mt-8">Search</button>
             </form>
             </div>
         </div>
