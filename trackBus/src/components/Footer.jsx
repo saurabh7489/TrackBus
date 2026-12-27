@@ -37,7 +37,7 @@ function Footer() {
 
       <hr className="border-zinc-600" />
 
-      <div className="pt-6 sm:pt-8 pb-8 sm:pb-20 text-sm sm:text-base">
+      <div className="pt-6 sm:pt-8 pb-18 sm:pb-20 text-sm sm:text-base">
         <h1>
           Copyright (c) 2026 track-bus-mu.vercel.app All rights reserved.
         </h1>
