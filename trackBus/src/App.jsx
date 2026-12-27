@@ -3,7 +3,7 @@ import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
 import Login from './Pages/Login'
 import Home from './Student/Home'
-
+import Footer from './components/Footer'
 
 function App() {
   return (
@@ -12,6 +12,7 @@ function App() {
 <div>
 <Navbar/>
 <Home/>
+<Footer/>
 <Sidebar/>
 </div>
 
