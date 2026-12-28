@@ -7,6 +7,7 @@ import Footer from './components/Footer'
 import SearchBus from './Student/SearchBus'
 import Register from './Pages/Register'
 import ForgetPassword from './Pages/ForgetPassword'
+import Profile from './Student/Profile'
 
 function App() {
   return (
@@ -15,7 +16,8 @@ function App() {
 <div>
 <Navbar/>
 {/* <Home/> */}
-<SearchBus/>
+{/* <SearchBus/> */}
+<Profile/>
 
 <Footer/>
 <Sidebar/>
