@@ -11,6 +11,11 @@ import Profile from './Student/Profile'
 import DriverProfile from './Driver/DriverProfile'
 import DriverHome from './Driver/DriverHome'
 import DriverRoute from './Driver/DriverRoute'
+import AdminProfile from './Admin/AdminProfile'
+import AdminHome from './Admin/AdminHome'
+import ManageBuses from './Admin/ManageBuses'
+import ManageDrivers from './Admin/ManageDrivers'
+
 
 function App() {
   return (
@@ -23,8 +28,11 @@ function App() {
 {/* <Profile/> */}
 {/* <DriverProfile/> */}
 {/* <DriverHome/> */}
-<DriverRoute/>
-
+{/* <DriverRoute/> */}
+{/* <AdminProfile/> */}
+{/* <AdminHome/> */}
+{/* <ManageBuses/> */}
+<ManageDrivers/>
 <Footer/>
 <Sidebar/>
 </div>
