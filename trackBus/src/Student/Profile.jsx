@@ -117,7 +117,7 @@ function Profile() {
 
 
 
-        <div className=" m-2 sm:m-4 sm:ml-8 p-8">
+        <div className="sm:pb-15  sm:p-4 sm:ml-8 p-8">
             <ul>
                 <div className="flex justify-between items-center border rounded-2xl px-4 py-2  ">
                     <FaBell />
