@@ -8,6 +8,9 @@ import SearchBus from './Student/SearchBus'
 import Register from './Pages/Register'
 import ForgetPassword from './Pages/ForgetPassword'
 import Profile from './Student/Profile'
+import DriverProfile from './Driver/DriverProfile'
+import DriverHome from './Driver/DriverHome'
+import DriverRoute from './Driver/DriverRoute'
 
 function App() {
   return (
@@ -17,7 +20,10 @@ function App() {
 <Navbar/>
 {/* <Home/> */}
 {/* <SearchBus/> */}
-<Profile/>
+{/* <Profile/> */}
+{/* <DriverProfile/> */}
+{/* <DriverHome/> */}
+<DriverRoute/>
 
 <Footer/>
 <Sidebar/>
