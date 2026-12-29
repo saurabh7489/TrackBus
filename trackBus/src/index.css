@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: #000; }
+[data-theme="light"] body, [data-theme="light"] .bg-black { background-color: #f4f4f5 !important; }
+[data-theme="light"] .text-white { color: #18181b !important; }
+[data-theme="light"] .bg-zinc-950 { background-color: #fff !important; }
+[data-theme="light"] .bg-zinc-900 { background-color: #e4e4e7 !important; }
+[data-theme="light"] .bg-zinc-800 { background-color: #e4e4e7 !important; }
+[data-theme="light"] .border-zinc-800, [data-theme="light"] .border-zinc-700 { border-color: #d4d4d8 !important; }
+[data-theme="light"] .text-zinc-300, [data-theme="light"] .text-zinc-400 { color: #52525b !important; }

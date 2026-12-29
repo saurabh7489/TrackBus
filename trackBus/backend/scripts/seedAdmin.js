@@ -1,0 +1,11 @@
+import 'dotenv/config';
+import bcrypt from 'bcryptjs';
+import { connectDB } from '../config/db.js';
+import { User } from '../models/index.js';
+await connectDB();
+const { ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+if (!ADMIN_NAME || !ADMIN_EMAIL || !ADMIN_PASSWORD || ADMIN_PASSWORD.length < 12) throw new Error('Set ADMIN_NAME, ADMIN_EMAIL, and ADMIN_PASSWORD (12+ characters) in backend/.env.');
+const exists = await User.findOne({ email: ADMIN_EMAIL.toLowerCase() });
+if (exists) throw new Error('An account with ADMIN_EMAIL already exists.');
+await User.create({ name: ADMIN_NAME, email: ADMIN_EMAIL, role: 'admin', passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 12) });
+console.log('Initial admin created.'); process.exit(0);

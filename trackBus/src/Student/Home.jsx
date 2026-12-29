@@ -1,100 +1,11 @@
-
-import React from 'react'
-import { LuArrowDownUp } from "react-icons/lu";
-
-function Home() {
-  return (
-    <div className="p-4 sm:p-6 lg:p-10 bg-black min-h-screen">
-        <div className="text-white pt-4">
-
-            <div>
-                <h1 className="text-xl sm:text-2xl font-extrabold pl-2 sm:pl-7 pb-2">
-                    where is my Bus
-                </h1>
-            </div>
-
-            <div className="m-2 sm:m-4 flex justify-center items-center border rounded-2xl shadow-2xl shadow-zinc-700/60 border-zinc-700 p-4 sm:p-6 lg:p-10">
-
-                <form className="w-full flex flex-col md:flex-row justify-center items-stretch md:items-center gap-4 sm:gap-6 lg:gap-8" action="">
-
-                    <div className="flex flex-col w-full md:flex-1 min-w-0">
-                        <label className="font-bold ml-2" htmlFor="">
-                            From
-                        </label>
-
-                        <input
-                            className="bg-zinc-800/80 text-white rounded-2xl px-5 sm:px-8 lg:px-10 py-4 sm:py-5 lg:py-6 mt-1 w-full min-w-0"
-                            placeholder="from"
-                            type="text"
-                        />
-                    </div>
-
-                    <div className="text-2xl md:text-4xl flex justify-center md:mt-7 shrink-0">
-                        <LuArrowDownUp />
-                    </div>
-
-                    <div className="flex flex-col w-full md:flex-1 min-w-0">
-                        <label className="font-bold ml-2" htmlFor="">
-                            To
-                        </label>
-
-                        <input
-                            className="bg-zinc-800/80 text-white rounded-2xl px-5 sm:px-8 lg:px-10 py-4 sm:py-5 lg:py-6 mt-1 w-full min-w-0"
-                            placeholder="global college"
-                            type="text"
-                            name=""
-                            id=""
-                        />
-                    </div>
-
-                    <button className="bg-gradient-to-br from-red-800 via-red-950 to-black text-white font-bold rounded-2xl px-8 sm:px-10 lg:px-15 py-4 sm:py-5 lg:py-6 mt-2 md:mt-7 w-full md:w-auto shrink-0">
-                        Search
-                    </button>
-
-                </form>
-            </div>
-        </div>
-
-
-        {/* Bus Cards */}
-
-        <div className="m-2 sm:m-4 flex flex-wrap justify-between sm:justify-evenly items-center gap-3 border rounded-2xl shadow-2xl shadow-zinc-700/60 border-zinc-700 text-white p-4 sm:p-6 lg:p-10 mt-10 sm:mt-14 lg:mt-20">
-
-            <h1 className="text-green-300 text-sm sm:text-base">MP20CA2283</h1>
-            <span className="text-red-300 text-sm sm:text-base">9:30</span>
-            <span className="text-sm sm:text-base">Buss no. 07</span>
-
-        </div>
-
-
-        <div className="m-2 sm:m-4 flex flex-wrap justify-between sm:justify-evenly items-center gap-3 border rounded-2xl shadow-2xl shadow-zinc-700/60 border-zinc-700 text-white p-4 sm:p-6 lg:p-10 mt-4 sm:mt-6">
-
-            <h1 className="text-green-300 text-sm sm:text-base">MP20CB1869</h1>
-            <span className="text-red-300 text-sm sm:text-base">9:40</span>
-            <span className="text-sm sm:text-base">Buss no. 06</span>
-
-        </div>
-
-
-        <div className="m-2 sm:m-4 flex flex-wrap justify-between sm:justify-evenly items-center gap-3 border rounded-2xl shadow-2xl shadow-zinc-700/60 border-zinc-700 text-white p-4 sm:p-6 lg:p-10 mt-4 sm:mt-6">
-
-            <h1 className="text-green-300 text-sm sm:text-base">MP20CB1869</h1>
-            <span className="text-red-300 text-sm sm:text-base">9:40</span>
-            <span className="text-sm sm:text-base">Buss no. 21</span>
-
-        </div>
-
-
-        <div className="m-2 sm:m-4 flex flex-wrap justify-between sm:justify-evenly items-center gap-3 border rounded-2xl shadow-2xl shadow-zinc-700/60 border-zinc-700 text-white p-4 sm:p-6 lg:p-10 mt-4 sm:mt-6 mb-10">
-
-            <h1 className="text-green-300 text-sm sm:text-base">MP20CB1869</h1>
-            <span className="text-red-300 text-sm sm:text-base">9:40</span>
-            <span className="text-sm sm:text-base">Buss no. 04</span>
-
-        </div>
-
-    </div>
-  )
+import { useEffect, useMemo, useState } from 'react'; import { useNavigate } from 'react-router-dom'; import { LuArrowDownUp } from 'react-icons/lu'; import api from '../lib/api'; import { getSocket } from '../lib/live';
+const field='w-full rounded-xl bg-zinc-800 px-4 py-3 text-white outline-none focus:ring-2 focus:ring-red-700';
+export default function Home() {
+ const [buses,setBuses]=useState([]); const [from,setFrom]=useState(''); const [to,setTo]=useState(''); const [error,setError]=useState(''); const [loading,setLoading]=useState(true); const nav=useNavigate();
+ const load=()=>api.get('/buses',{params:{from:from.trim(),to:to.trim()}}).then(r=>{setBuses(r.data.buses);const socket=getSocket();r.data.buses.forEach(bus=>socket.emit('bus:join',bus._id));}).catch(e=>setError(e.response?.data?.message||'Could not load buses.')).finally(()=>setLoading(false));
+ useEffect(()=>{load(); const s=getSocket(); const update=()=>load(); s.on('trip:updated',update); s.on('buses:changed',update); return()=>{s.off('trip:updated',update);s.off('buses:changed',update)};},[]);
+ const places=useMemo(()=>[...new Set(buses.flatMap(b=>[b.from,b.to,...b.stops]))], [buses]);
+ function search(e){e.preventDefault();setLoading(true);load();}
+ return <section className="p-4 sm:p-7 lg:p-10"><h1 className="text-2xl font-black sm:text-3xl">Where is my bus?</h1><p className="mt-1 text-zinc-400">Search live manual stop updates across campus routes.</p><form onSubmit={search} className="mt-6 grid gap-3 rounded-2xl border border-zinc-800 p-4 sm:grid-cols-[1fr_auto_1fr_auto] sm:items-end sm:p-6"><label className="text-sm font-bold">From<input list="bus-stops" value={from} onChange={e=>setFrom(e.target.value)} placeholder="Choose a stop" className={`${field} mt-2`}/></label><datalist id="bus-stops">{places.map(x=><option key={x} value={x}/>)}</datalist><button type="button" aria-label="Swap locations" onClick={()=>{setFrom(to);setTo(from)}} className="mx-auto rounded-full border border-zinc-700 p-3 text-xl hover:bg-zinc-800"><LuArrowDownUp/></button><label className="text-sm font-bold">To<input list="bus-stops" value={to} onChange={e=>setTo(e.target.value)} placeholder="Choose a destination" className={`${field} mt-2`}/></label><button className="rounded-xl bg-gradient-to-br from-red-800 to-red-950 px-6 py-3 font-bold">Search buses</button></form>
+ {error&&<p className="mt-5 text-red-300">{error}</p>}<h2 className="mb-3 mt-8 font-bold">Available buses</h2>{loading?<p className="text-zinc-400">Loading buses…</p>:buses.length===0?<p className="rounded-2xl border border-zinc-800 p-5 text-zinc-400">No buses match those stops.</p>:<div className="grid gap-4 lg:grid-cols-2">{buses.map(b=>{const trip=b.trip;const stop=trip?.status==='in_progress'?b.stops[trip.currentStopIndex]:'Not on a trip';return <button key={b._id} onClick={()=>nav(`/student/search-bus/${b._id}`)} className="rounded-2xl border border-zinc-800 p-5 text-left transition hover:border-red-700"><div className="flex flex-wrap items-start justify-between gap-2"><span className="text-xl font-black text-amber-300">{b.number}</span><span className="rounded-full bg-zinc-800 px-3 py-1 text-xs">{trip?.status==='in_progress'?'In progress':trip?.status==='completed'?'Completed':'Not started'}</span></div><p className="mt-4 text-sm"><span className="text-emerald-300">{b.from}</span><span className="px-2 text-zinc-500">→</span><span className="text-red-300">{b.to}</span></p><p className="mt-2 text-sm text-zinc-400">Current stop: <span className="text-white">{stop}</span></p><p className="mt-3 text-xs text-zinc-500">{b.stops?.length||0} stops · manual updates</p></button>})}</div>}</section>;
 }
-
-export default Home

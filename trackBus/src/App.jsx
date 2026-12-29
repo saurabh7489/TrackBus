@@ -1,56 +1,12 @@
-import React from 'react'
-import Navbar from './components/Navbar'
-import Sidebar from './components/Sidebar'
-import Login from './Pages/Login'
-import Home from './Student/Home'
-import Footer from './components/Footer'
-import SearchBus from './Student/SearchBus'
-import Register from './Pages/Register'
-import ForgetPassword from './Pages/ForgetPassword'
-import Profile from './Student/Profile'
-import DriverProfile from './Driver/DriverProfile'
-import DriverHome from './Driver/DriverHome'
-import DriverRoute from './Driver/DriverRoute'
-import AdminProfile from './Admin/AdminProfile'
-import AdminHome from './Admin/AdminHome'
-import ManageBuses from './Admin/ManageBuses'
-import ManageDrivers from './Admin/ManageDrivers'
-
-
-function App() {
-  return (
-    <div> 
-
-<div>
-<Navbar/>
-{/* <Home/> */}
-{/* <SearchBus/> */}
-{/* <Profile/> */}
-{/* <DriverProfile/> */}
-{/* <DriverHome/> */}
-{/* <DriverRoute/> */}
-{/* <AdminProfile/> */}
-{/* <AdminHome/> */}
-{/* <ManageBuses/> */}
-{/* <ManageDrivers/> */}
-<Footer/>
-<Sidebar/>
-</div>
-
-
-
-<div>
-
-  {/* <ForgetPassword/> */}
-
-{/* <Login/> */}
-
-{/* <Register/> */}
-
-</div>
-
-    </div>
-  )
-}
-
-export default App
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
+import Sidebar from './components/Sidebar';
+import Login from './Pages/Login'; import Register from './Pages/Register';
+import Home from './Student/Home'; import SearchBus from './Student/SearchBus';
+import DriverHome from './Driver/DriverHome'; import DriverRoute from './Driver/DriverRoute';
+import AdminHome from './Admin/AdminHome'; import ManageBuses from './Admin/ManageBuses'; import ManageDrivers from './Admin/ManageDrivers';
+import Profile from './components/Profile'; import Appearance from './components/Appearance';
+function Guard({ roles }) { const { user, ready } = useAuth(); const location = useLocation(); if (!ready) return <div className="grid min-h-screen place-items-center bg-black text-zinc-300">Loading TrackBus…</div>; if (!user) return <Navigate to="/login" state={{ from: location }} replace/>; if (roles && !roles.includes(user.role)) return <Navigate to={`/${user.role}`} replace/>; return <><Sidebar/><main className="min-h-screen bg-black text-white md:ml-60"><Outlet/></main></>; }
+function HomeRedirect() { const { user, ready } = useAuth(); return !ready ? <div className="min-h-screen bg-black"/> : <Navigate to={user ? `/${user.role}` : '/login'} replace/>; }
+export default function App() { return <ThemeProvider><AuthProvider><Routes><Route path="/" element={<HomeRedirect/>}/><Route path="/login" element={<Login/>}/><Route path="/register" element={<Register/>}/><Route element={<Guard roles={['student']}/> }><Route path="/student" element={<Home/>}/><Route path="/student/search-bus" element={<SearchBus/>}/><Route path="/student/search-bus/:busId" element={<SearchBus/>}/><Route path="/student/profile" element={<Profile/>}/><Route path="/student/appearance" element={<Appearance/>}/></Route><Route element={<Guard roles={['driver']}/> }><Route path="/driver" element={<DriverHome/>}/><Route path="/driver/route" element={<DriverRoute/>}/><Route path="/driver/profile" element={<Profile/>}/><Route path="/driver/appearance" element={<Appearance/>}/></Route><Route element={<Guard roles={['admin']}/> }><Route path="/admin" element={<AdminHome/>}/><Route path="/admin/buses" element={<ManageBuses/>}/><Route path="/admin/drivers" element={<ManageDrivers/>}/><Route path="/admin/profile" element={<Profile/>}/><Route path="/admin/appearance" element={<Appearance/>}/></Route><Route path="*" element={<HomeRedirect/>}/></Routes></AuthProvider></ThemeProvider>; }
