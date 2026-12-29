@@ -66,7 +66,7 @@ function DriverHome() {
             </div>
 
 
-            <div>
+            <div className="flex justify-evenly items-center">
 
                 <div className="mt-10 sm:mt-14 lg:mt-16 mx-1 sm:mx-4 text-white">
 
@@ -147,6 +147,39 @@ function DriverHome() {
                         </div>
                     </div>
 
+                </div>
+
+
+                <div className=" flex flex-col gap-4 mt-4 rounded-2xl border border-zinc-700 shadow-2xl shadow-zinc-700/30 px-3 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
+
+
+                    <div className="font-bold border p-3 flex justify-center items-center gap-1 rounded-2xl bg-gradient-to-br from-red-800 via-red-950 to-black w-fit cursor-pointer">
+         
+                        <h1>
+                        Mark trip start
+                        </h1>
+                    </div>
+
+                    <div className="font-bold border p-3 flex justify-center items-center gap-1 rounded-2xl bg-gradient-to-br from-red-800 via-red-950 to-black w-fit cursor-pointer">
+          
+                        <h1>
+                        update stop
+                        </h1>
+                    </div>
+
+                    <div className="font-bold border p-3 flex justify-center items-center gap-1 rounded-2xl bg-gradient-to-br from-red-800 via-red-950 to-black w-fit cursor-pointer">
+         
+                        <h1>
+                        UndoStop
+                        </h1>
+                    </div>
+
+                    <div className="font-bold border p-3 flex justify-center items-center gap-1 rounded-2xl bg-gradient-to-br from-red-800 via-red-950 to-black w-fit cursor-pointer">
+          
+                        <h1>
+                        Mark trip end
+                        </h1>
+                    </div>
                 </div>
 
             </div>

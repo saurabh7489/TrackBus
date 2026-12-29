@@ -32,7 +32,7 @@ function App() {
 {/* <AdminProfile/> */}
 {/* <AdminHome/> */}
 {/* <ManageBuses/> */}
-<ManageDrivers/>
+{/* <ManageDrivers/> */}
 <Footer/>
 <Sidebar/>
 </div>
