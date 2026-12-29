@@ -4,7 +4,7 @@ A real-time college bus tracking and management system that helps students track
 
 ## 🌐 Live Demo
 
-- **Frontend:** [TrackBus](https://trackbus-1.onrender.com/)
+[TrackBus](https://trackbus-1.onrender.com/)
 
 
 ## ✨ Features
