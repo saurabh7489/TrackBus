@@ -1,47 +1,202 @@
-# TrackBus
+# TrackBus 🚌
 
-TrackBus is a responsive college bus management app with student, driver, and administrator roles. Drivers manually record trip starts, ordered stop arrivals, and trip completion; it does not use GPS.
+A real-time college bus tracking and management system that helps students track bus progress, drivers update trip stops, and administrators manage buses and drivers from a centralized dashboard.
 
-## Project layout
+## 🌐 Live Demo
 
-- `trackBus/` — React, Vite, Tailwind CSS frontend
-- `trackBus/backend/` — Express, Mongoose, JWT, and Socket.IO API
+[TrackBus](https://trackbus-1.onrender.com/)
 
-## Requirements
 
-- Node.js 20.19+ (Vite 8) and npm
-- MongoDB Atlas URI or a reachable MongoDB deployment
+## ✨ Features
 
-## Setup
+### 👨‍🎓 Student
+- Register and log in to a student account.
+- Search for available buses.
+- View bus routes and assigned stops.
+- Track current bus progress in real time.
+- Access personal profile.
 
-1. Install frontend packages: `cd trackBus && npm install`
-2. Install backend packages: `cd trackBus/backend && npm install`
-3. Copy `trackBus/backend/.env.example` to `trackBus/backend/.env`; fill in `MONGODB_URI` and a long random `JWT_SECRET`. Set `CLIENT_URL=http://localhost:5173`.
-4. Set `ADMIN_NAME`, `ADMIN_EMAIL`, and a strong `ADMIN_PASSWORD` (12+ characters) in the backend environment.
-5. Create the first admin: from `trackBus/backend`, run `npm run seed:admin`.
-6. (Optional) Create sample routes: from `trackBus/backend`, run `npm run seed:demo`. Assign a driver to a bus in Manage Drivers to enable trip controls.
-7. Start the API in one terminal: from `trackBus/backend`, run `npm run dev`.
-8. Start Vite in another terminal: from `trackBus`, run `npm run dev` and open the displayed URL.
+### 🧑‍✈️ Driver
+- Secure driver login.
+- View assigned bus and route.
+- Start and end trips.
+- Update the current stop manually.
+- Undo the last trip action.
+- Real-time trip updates.
 
-No database credentials are included in this repository. The server does not start until `MONGODB_URI` and `JWT_SECRET` are configured.
+### 🛠️ Admin
+- Admin dashboard with system overview.
+- Add, edit, and manage buses.
+- Assign drivers to buses.
+- Manage driver accounts.
+- Monitor trip activity.
 
-## Roles and features
+## 🛠️ Tech Stack
 
-- Students register through the common login screen, search routes and bus numbers, and subscribe to bus stop updates.
-- Administrators create buses and driver logins, assign each bus to at most one active driver, and review database statistics and activity.
-- Drivers see their assigned route and can start, advance, undo, and complete trips. Invalid transitions are rejected by the backend. Completed trips remain in history.
-- Profile details, password changes, profile image data, and a browser-persisted light/dark preference are available.
+**Frontend**
+- React.js
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- Socket.IO Client
 
-## API overview
+**Backend**
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- JWT Authentication
+- bcryptjs
+- Socket.IO
 
-The API defaults to `http://localhost:5000/api`. Set frontend `VITE_API_URL` to override it; set `VITE_SOCKET_URL` to override the Socket.IO origin. Authenticated JSON requests use `Authorization: Bearer <token>`.
+**Deployment**
+- Vercel – Frontend
+- Render – Backend
+- MongoDB Atlas – Database
 
-Primary routes include `/auth/register`, `/auth/login`, `/auth/me`, `/users/profile`, `/buses`, `/drivers`, `/trips/start`, `/trips/stop`, `/trips/undo`, `/trips/end`, and `/admin/summary`. Admin-only and driver-only access is enforced on the server.
+## ⚙️ Getting Started
 
-## Validation
+### 1. Clone the repository
 
-Frontend production build: `cd trackBus && npm run build`
-Frontend lint: `cd trackBus && npm run lint`
-Backend syntax checks: from `trackBus/backend`, run `node --check server.js` and `node --check models/index.js`.
+```bash
+git clone https://github.com/saurabh7489/TrackBus.git
+cd TrackBus
+```
 
-Database-backed flows require valid MongoDB credentials and an initialized database. No end-to-end role workflow can be exercised until those credentials are supplied.
+### 2. Frontend Setup
+
+```bash
+npm install
+```
+
+Create a `.env` file in the frontend root directory:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+VITE_SOCKET_URL=http://localhost:5000
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+### 3. Backend Setup
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside the backend directory:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+CLIENT_URL=http://localhost:5173
+
+ADMIN_NAME=Your Admin Name
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=your_secure_password
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+### 4. Create the Initial Admin
+
+After configuring the backend environment variables, run:
+
+```bash
+npm run seed:admin
+```
+
+This creates the initial administrator account.
+
+## 📁 Project Structure
+
+```text
+TrackBus/
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── scripts/
+│   ├── .env
+│   ├── package.json
+│   └── server.js
+│
+├── src/
+│   ├── Admin/
+│   ├── Driver/
+│   ├── Student/
+│   ├── Pages/
+│   ├── components/
+│   ├── context/
+│   ├── lib/
+│   └── App.jsx
+│
+├── public/
+├── package.json
+└── README.md
+```
+
+## 🔐 Authentication & Roles
+
+TrackBus uses JWT-based authentication and role-based access control.
+
+- Students can register themselves.
+- Driver accounts are created and managed by administrators.
+- Admin accounts are initialized using the backend seed script.
+- Users are redirected to their respective dashboards after login.
+- Protected routes restrict access according to user roles.
+
+## 🔄 Real-Time Tracking
+
+TrackBus uses Socket.IO to broadcast trip updates.
+
+Drivers manually update bus stops during a trip. Students and administrators receive live updates without needing to refresh the page.
+
+**Note:** TrackBus currently uses manual stop updates, not GPS-based vehicle tracking.
+
+## 🚀 Deployment
+
+- Frontend is deployed on Vercel.
+- Backend is deployed on Render.
+- Database is hosted on MongoDB Atlas.
+
+Configure the following environment variables in Vercel:
+
+```env
+VITE_API_URL=https://trackbus-vghk.onrender.com/api
+VITE_SOCKET_URL=https://trackbus-vghk.onrender.com
+```
+
+Configure the backend environment variables in Render, including `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_URL` with your deployed frontend URL.
+
+## 🔒 Security
+
+- Passwords are hashed using bcryptjs.
+- JWT tokens protect authenticated API routes.
+- Role-based authorization protects dashboards.
+- Environment variables are used for sensitive configuration.
+- `.env` files and credentials should never be committed to GitHub.
+
+## 👨‍💻 Developer
+
+**Saurabh Pandey**
+
+- GitHub: [@saurabh7489](https://github.com/saurabh7489)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
