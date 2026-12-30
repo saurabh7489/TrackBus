@@ -6,6 +6,7 @@ export function getSocket() {
     if (!socket) {
         socket = io(
             import.meta.env.VITE_SOCKET_URL || 'https://trackbus-backend-zxp1.onrender.com',
+            // import.meta.env.VITE_SOCKET_URL || 'https://trackbus-backend-zxp1.onrender.com',
             {
                 autoConnect: false,
                 auth: {
