@@ -1,6 +1,6 @@
 
 import React from "react"
-import BusInfo from "../assets/BusInfo";
+
 
 function Footer() {
   return (
@@ -20,13 +20,13 @@ function Footer() {
           <h1 className="font-extrabold">Bus info</h1>
           <ul className="font-extralight mt-2">
             <li>
-                <a
-      href={BusInfo}
-      download="Bus-info.pdf" // Optional: sets the downloaded file's name
-      className="hover:border-b-1 hover:border-white"
-    >
-      Download PDF
-    </a>
+               <a
+                  href="/BusInfo.pdf"
+                  download="Bus-info.pdf"
+                  className="hover:border-b hover:border-white"
+                    >
+                    Download PDF
+                </a>
             </li>
           </ul>
         </div>
